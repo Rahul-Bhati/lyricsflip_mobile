@@ -14,9 +14,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { darkTheme, lightTheme } from "@/theme/theme";
-import {Provider} from "react-redux";
-import {PersistGate} from "redux-persist/integration/react";
-import {persistor, store} from "@/redux/store";
+import { Provider } from "react-redux";
+import { PersistGate } from "redux-persist/integration/react";
+import { persistor, store } from "@/redux/store";
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -63,22 +63,22 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === "dark" ? darkTheme : lightTheme}>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
-      <Stack screenOptions={{ headerShown: false }}>
-        {!hasSeenOnboarding ? (
-          // Show onboarding for new users
-          <Stack.Screen
-            name="screens/onboarding/OnboardingScreen"
-            options={{ gestureEnabled: false }}
-          />
-        ) : (
-          // Show main app for existing users
-          <>
-            <Stack.Screen name="index" />
-            <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-          </>
-        )}
-      </Stack>
-      <StatusBar style="auto" />
+          <Stack screenOptions={{ headerShown: false }}>
+            {!hasSeenOnboarding ? (
+              // Show onboarding for new users
+              <Stack.Screen
+                name="screens/onboarding/OnboardingScreen"
+                options={{ gestureEnabled: false }}
+              />
+            ) : (
+              // Show main app for existing users
+              <>
+                <Stack.Screen name="index" />
+                <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+              </>
+            )}
+          </Stack>
+          <StatusBar style="auto" />
         </PersistGate>
       </Provider>
     </ThemeProvider>

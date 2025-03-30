@@ -8,12 +8,14 @@ import {
     StyleSheet,
     SafeAreaView,
     Modal,
+    StatusBar,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Fonts';
+import BottomSheetModal from '@/components/BottomSheetModal';
 
 // Define option type
 interface DropdownOption {
@@ -106,6 +108,9 @@ export default function WagerSinglePlayerForm() {
     const [date, setDate] = useState(new Date());
     const [showDatePicker, setShowDatePicker] = useState(false);
 
+    // show bottom sheet modal
+    const [isVisible, setIsVisible] = useState(false);
+
     const genreOptions: DropdownOption[] = [
         { value: 'sports', label: 'Sports' },
         { value: 'music', label: 'Music' },
@@ -144,8 +149,11 @@ export default function WagerSinglePlayerForm() {
         setDate(currentDate);
     };
 
+    const router = useRouter();
+
     return (
         <SafeAreaView style={styles.container}>
+            <StatusBar barStyle="dark-content" backgroundColor="#fff" />
             <ScrollView
                 contentContainerStyle={styles.scrollContent}
                 keyboardShouldPersistTaps="handled"
@@ -272,10 +280,85 @@ export default function WagerSinglePlayerForm() {
                     style={styles.startButton}
                     onPress={() => {
                         // Start game logic here
+                        setIsVisible(true);
                     }}
                 >
                     <Text style={styles.startButtonText}>Start Game</Text>
                 </TouchableOpacity>
+
+                <BottomSheetModal visible={isVisible} onClose={() => setIsVisible(false)} height={0.95}>
+                    <View className="p-4">
+                        {/* Close Button */}
+                        <TouchableOpacity
+                            className="absolute right-4 top-4 rounded-full border border-gray-200 p-2"
+                            onPress={() => setIsVisible(false)}
+                        >
+                            <Ionicons name="close" size={24} color="#08090A" />
+                        </TouchableOpacity>
+
+                        <View className="mt-16">
+                            <Text className="text-2xl font-['inter v'] mb-4">Wager Summary</Text>
+
+                            {/* Wager Details */}
+                            {[
+                                { label: "Genre", value: selectedGenre || "Hip Hop" },
+                                { label: "Difficulty Level", value: selectedDifficulty || "Expert" },
+                                { label: "Duration", value: selectedDuration || "10 Mins" },
+                                { label: "Odds", value: selectedOdds || "10 odds (get everything right)" },
+                                { label: "Wager Amount", value: wagerAmount || "10,000 STRK (100 USD)" },
+                                { label: "Your Win", value: yourWin || "80,000 STRK (800 USD)" },
+                            ].map(({ label, value }, index) => (
+                                <View key={index} className="flex flex-row justify-between mt-4 border-b border-gray-200 pb-6">
+                                    <Text className="text-gray-400">{label}</Text>
+                                    <Text className="font-normal">{value}</Text>
+                                </View>
+                            ))}
+
+                            {/* Instructions */}
+                            <View className="rounded-xl bg-[#9747FF]/5 p-4 mt-4">
+                                <View className="flex flex-row items-center">
+                                    <Ionicons name="bulb-outline" size={20} color="#9747FF" />
+                                    <Text className="text-[#9747FF] font-['inter v'] font-light text-lg uppercase ml-2">
+                                        Instructions
+                                    </Text>
+                                </View>
+                                <Text className="bg-white rounded-xl p-4 mt-2 leading-6">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, in facilisis nunc tincidunt.
+                                </Text>
+                            </View>
+
+                            {/* Action Buttons */}
+                            <View className="flex flex-row justify-between mt-6">
+                                <TouchableOpacity
+                                    className="border border-[#9747FF] rounded-full px-14 py-4 bg-white"
+                                    onPress={() => setIsVisible(false)}
+                                >
+                                    <Text className="text-[#9747FF]">Cancel</Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    className="rounded-full px-14 py-4 bg-[#9747FF]"
+                                    onPress={() => {
+                                        // Start game logic here
+                                        router.push('/screens/wagerSinglePlayerGame/WagerSinglePlayerMode');
+                                        
+                                        // navigation.navigate('WagerSinglePlayerGame', {
+                                        //     genre: selectedGenre,
+                                        //     difficulty: selectedDifficulty,
+                                        //     duration: selectedDuration,
+                                        //     odds: selectedOdds,
+                                        //     wagerAmount: wagerAmount,
+                                        //     yourWin: yourWin,
+                                        // });
+                                        setIsVisible(false);
+                                    }}
+                                >
+                                    <Text className="text-white font-semibold tracking-wide">Start Game</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+                </BottomSheetModal>
+
             </ScrollView>
         </SafeAreaView>
     );

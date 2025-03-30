@@ -7,10 +7,10 @@ export default function WagerSinglePlayerLayout() {
                 name="WagerSinglePlayerForm"
                 options={{ title: 'WagerSinglePlayerForm' }}
             />
-            {/* <Stack.Screen
+            <Stack.Screen
                 name="WagerSinglePlayerMode"
                 options={{ title: 'WagerSinglePlayerMode' }}
-            /> */}
+            />
         </Stack>
     );
 }
